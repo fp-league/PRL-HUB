@@ -3,7 +3,7 @@ The front door for PRL Esports.
 Links the organisation's destinations together:
 
 - Pinnacle Racing League (F1 26) — https://fp-league.github.io/PRL/
-- PRL Esports, the organisation — https://fp-league.github.io/PRL-Esports/
+- PRL Esports — https://fp-league.github.io/PRL-Esports/
 
 Palette and typefaces are taken from the Pinnacle Racing League site
 (orange on black, Russo One + Titillium Web) so the hub reads as its front
