@@ -4,268 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PRL Esports</title>
-<meta name="description" content="The home of PRL Esports — Fortnite Global Endurance and the PRL sim racing championship.">
+<meta name="description" content="PRL Esports — the organisation behind the Pinnacle Racing League.">
 <meta property="og:title" content="PRL Esports">
-<meta property="og:description" content="Two championships, one organisation. Fortnite Global Endurance and PRL sim racing.">
+<meta property="og:description" content="The organisation behind the Pinnacle Racing League.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#09090D">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@300;400;600;700;900&display=swap">
 <style>
-/* Layout: a pit-wall timing board. The leagues are entries on a timing
-   screen — position, team stripe, class, status, gap — because that is
-   the one display a racing organisation actually owns. Everything else
-   on the page defers to it. */
+/* Layout: a pit-wall timing board. The destinations are entries on a
+   timing screen — position, stripe, discipline, status — because that is
+   the one display a racing organisation actually owns.
+
+   The palette and both typefaces are lifted straight from the Pinnacle
+   Racing League site so the hub reads as its front door rather than as a
+   separate product. */
 :root {
     color-scheme: dark;
 
-    /* Committed to one visual world: a timing monitor in a dark garage.
-       No light theme, by choice — a pit wall is not a light surface. */
-    --bg:        #09090D;
-    --bg-deep:   #050508;
-    --surface:   #101017;
-    --surface-2: #16161F;
-    --line:      rgba(255,255,255,0.09);
-    --line-lit:  rgba(255,255,255,0.20);
+    --or:    #ff6a00;   /* 6.9:1 on the black — safe as text, not just as a fill */
+    --or-lit:#ff8c1a;   /* 8.5:1 */
+    --or-ink:#0a0a0a;   /* what sits ON the orange: 6.9:1, where white is 2.9 */
 
-    --ink:       #ECECF2;   /* 16.9:1 on --bg */
-    --ink-dim:   #9B9BAC;   /* 7.1:1  */
-    --ink-faint: #6E6E7E;   /* 3.8:1 — decoration and large type only */
+    --bk:    #0a0a0a;
+    --bk2:   #121212;
+    --bk3:   #1b1b1b;
+    --line:  #2a2a2a;
+    --line-lit: #3d3d3d;
 
-    /* Sector colours, straight off a timing screen. Purple is the
-       organisation's own mark: it is the colour of a session-best lap,
-       and nothing else in sim racing is allowed to use it. */
-    --purple:    #B14BFF;
-    --purple-lit:#C77DFF;
-    --green:     #19D97C;
-    --amber:     #FFB400;
-    --fge-red:   #E8192C;
+    --wh:    #ffffff;
+    --mut:   #b4b4b4;   /* 9.6:1 — PRL's #9a9a9a sits at 7.0, fine, this is easier */
+    --faint: #7c7c7c;
 
-    --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --green: #19d97c;
+    --amber: #ffb400;
 
-    --gutter: max(20px, env(safe-area-inset-left, 0px));
+    --disp: 'Russo One', 'Arial Narrow', sans-serif;
+    --body: 'Titillium Web', system-ui, -apple-system, sans-serif;
+
+    --gutter:   max(20px, env(safe-area-inset-left, 0px));
     --gutter-r: max(20px, env(safe-area-inset-right, 0px));
-    --wrap: 1120px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { min-height: 100%; background: var(--bg); }
+html { min-height: 100%; background: var(--bk); }
 
 body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-display);
+    background: var(--bk);
+    color: var(--wh);
+    font-family: var(--body);
     font-size: 16px;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
 
 .wrap {
-    width: 100%;
-    max-width: var(--wrap);
-    margin-inline: auto;
-    padding-left: var(--gutter);
-    padding-right: var(--gutter-r);
+    width: 100%; max-width: 1080px; margin-inline: auto;
+    padding-left: var(--gutter); padding-right: var(--gutter-r);
 }
 
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--purple-lit); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--or-lit); outline-offset: 3px; }
 
-/* ── sector lights ─────────────────────────────────────────
-   The strip across the top of every timing monitor. Here it is the
-   page's only ornament, and it carries the palette before any text
-   explains it. */
-.lights { display: flex; height: 3px; width: 100%; }
-.lights span { flex: 1 1 0; }
-.lights span:nth-child(1) { background: var(--purple); }
-.lights span:nth-child(2) { background: var(--green); }
-.lights span:nth-child(3) { background: var(--amber); }
-.lights span:nth-child(4) { background: var(--fge-red); }
-.lights span:nth-child(5) { background: var(--purple); }
+/* The strip across the top of a timing monitor. The page's only
+   ornament, and it states the palette before any text does. */
+.lights { display: flex; height: 3px; }
+.lights span { flex: 1 1 0; background: var(--or); }
+.lights span:nth-child(even) { background: var(--or-lit); }
 
 /* ── masthead ──────────────────────────────────────────── */
-.top {
-    border-bottom: 1px solid var(--line);
-    background: var(--bg-deep);
-}
+.top { border-bottom: 1px solid var(--line); background: var(--bk); }
 .top-in {
     display: flex; align-items: center; justify-content: space-between;
     gap: 1rem; padding-block: 1.1rem;
 }
 .mark {
-    display: flex; align-items: baseline; gap: 0.55rem;
-    font-weight: 900; letter-spacing: -0.03em; font-size: 1.3rem;
+    display: inline-flex; align-items: baseline; gap: 0.5rem;
+    font-family: var(--disp); font-size: 1.35rem; letter-spacing: 0.01em;
     text-decoration: none;
 }
-.mark b { color: var(--purple-lit); font-weight: 900; }
+.mark b { color: var(--or); font-weight: 400; }
 .mark span {
-    font-family: var(--font-mono); font-size: 0.64rem; font-weight: 500;
-    letter-spacing: 0.22em; color: var(--ink-faint); text-transform: uppercase;
+    font-family: var(--body); font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--faint);
 }
-.top nav { display: flex; gap: 1.4rem; }
+.top nav { display: flex; gap: 1.5rem; }
 .top nav a {
-    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink-dim); text-decoration: none; transition: color 0.18s;
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--mut); text-decoration: none;
+    transition: color 0.18s;
 }
-.top nav a:hover { color: var(--ink); }
-@media (max-width: 560px) { .top nav { display: none; } }
+.top nav a:hover { color: var(--or); }
+@media (max-width: 540px) { .top nav { display: none; } }
 
 /* ── hero ──────────────────────────────────────────────── */
-.hero { padding-block: clamp(3.2rem, 9vw, 5.6rem) clamp(2.4rem, 6vw, 3.6rem); }
+.hero { padding-block: clamp(3rem, 9vw, 5.4rem) clamp(2.2rem, 6vw, 3.4rem); }
 .eyebrow {
-    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
-    letter-spacing: 0.26em; text-transform: uppercase; color: var(--purple-lit);
-    margin-bottom: 1.1rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--or); margin-bottom: 1rem;
 }
 .hero h1 {
-    font-size: clamp(2.6rem, 9vw, 5.1rem);
-    font-weight: 900; letter-spacing: -0.042em; line-height: 0.95;
-    text-wrap: balance; margin-bottom: 1.2rem;
+    font-family: var(--disp); font-weight: 400;
+    font-size: clamp(2.4rem, 8.5vw, 4.6rem);
+    line-height: 1.02; letter-spacing: -0.005em;
+    text-transform: uppercase; text-wrap: balance; margin-bottom: 1.1rem;
 }
-.hero h1 em { font-style: normal; color: var(--purple-lit); }
+.hero h1 em { font-style: normal; color: var(--or); }
 .hero p {
-    max-width: 46ch; font-size: clamp(1rem, 2.4vw, 1.13rem);
-    color: var(--ink-dim); line-height: 1.65;
+    max-width: 48ch; font-size: clamp(1rem, 2.3vw, 1.12rem);
+    color: var(--mut); font-weight: 300; line-height: 1.7;
 }
 
 /* ── the board ─────────────────────────────────────────── */
-.board { padding-bottom: clamp(3rem, 8vw, 5rem); }
-
-.board-head {
+.board { padding-bottom: clamp(2.6rem, 7vw, 4rem); }
+.board-head, .entry {
     display: grid;
-    grid-template-columns: 2.6rem 1fr 7.5rem 6.5rem;
+    grid-template-columns: 2.4rem 1fr 7rem 6.6rem;
     gap: 1rem; align-items: center;
-    padding: 0.55rem 1.1rem;
-    border: 1px solid var(--line);
-    border-bottom: none;
-    background: var(--surface);
-    font-family: var(--font-mono); font-size: 0.63rem; font-weight: 600;
-    letter-spacing: 0.17em; text-transform: uppercase; color: var(--ink-faint);
+}
+.board-head {
+    padding: 0.5rem 1.05rem;
+    border: 1px solid var(--line); border-bottom: none;
+    background: var(--bk2);
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--faint);
 }
 .board-head span:last-child { text-align: right; }
-@media (max-width: 700px) {
-    .board-head { grid-template-columns: 2rem 1fr 5.5rem; }
-    .board-head span:nth-child(3) { display: none; }
-    .board-head span:last-child { text-align: right; }
-}
 
 .entry {
-    display: grid;
-    grid-template-columns: 2.6rem 1fr 7.5rem 6.5rem;
-    gap: 1rem; align-items: center;
-    padding: 1.35rem 1.1rem;
-    border: 1px solid var(--line);
-    border-bottom: none;
-    background: var(--surface);
-    text-decoration: none;
-    position: relative;
+    padding: 1.4rem 1.05rem;
+    border: 1px solid var(--line); border-bottom: none;
+    background: var(--bk2);
+    text-decoration: none; position: relative;
     transition: background 0.18s, border-color 0.18s;
 }
 .entry:last-of-type { border-bottom: 1px solid var(--line); }
 .entry::before {
     content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: var(--stripe, var(--ink-faint));
-    transition: width 0.18s;
+    background: var(--stripe, var(--faint)); transition: width 0.18s;
 }
-.entry:hover, .entry:focus-visible {
-    background: var(--surface-2);
-    border-color: var(--line-lit);
-}
+.entry:hover, .entry:focus-visible { background: var(--bk3); border-color: var(--line-lit); }
 .entry:hover::before, .entry:focus-visible::before { width: 5px; }
 
 .pos {
-    font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600;
-    color: var(--ink-faint); font-variant-numeric: tabular-nums;
+    font-family: var(--disp); font-size: 1.1rem; color: var(--faint);
+    font-variant-numeric: tabular-nums;
 }
 .ent-name {
-    display: block;
-    font-size: clamp(1.15rem, 3.4vw, 1.5rem); font-weight: 800;
-    letter-spacing: -0.025em; line-height: 1.15; min-width: 0;
+    display: block; font-family: var(--disp); font-weight: 400;
+    font-size: clamp(1.05rem, 3.2vw, 1.4rem); line-height: 1.2;
+    text-transform: uppercase; min-width: 0;
 }
 .ent-sub {
-    display: block;
-    font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim);
-    margin-top: 0.3rem; line-height: 1.5;
+    display: block; font-size: 0.82rem; font-weight: 300;
+    color: var(--mut); margin-top: 0.3rem; line-height: 1.5;
 }
 .ent-class {
-    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--mut);
 }
-@media (max-width: 700px) { .entry { grid-template-columns: 2rem 1fr 5.5rem; }
-                            .ent-class { display: none; } }
 
 .status {
-    justify-self: end;
-    display: inline-flex; align-items: center; gap: 0.42rem;
-    font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600;
-    letter-spacing: 0.13em; text-transform: uppercase;
-    padding: 0.32rem 0.6rem; border-radius: 2px;
-    border: 1px solid currentColor;
-    white-space: nowrap;
+    justify-self: end; display: inline-flex; align-items: center; gap: 0.42rem;
+    font-size: 0.63rem; font-weight: 700; letter-spacing: 0.13em;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 0.34rem 0.6rem; border: 1px solid currentColor; border-radius: 2px;
 }
 .status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .status.live { color: var(--green); }
 .status.live i { animation: blip 1.9s ease-in-out infinite; }
 .status.soon { color: var(--amber); }
 @keyframes blip { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+@media (max-width: 680px) {
+    .board-head, .entry { grid-template-columns: 1.9rem 1fr 5.6rem; }
+    .board-head span:nth-child(3), .ent-class { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
     .status.live i { animation: none; }
-    * { transition-duration: 0.01ms !important; }
+    *, *::before { transition-duration: 0.01ms !important; }
 }
 
 /* ── org ───────────────────────────────────────────────── */
-.strip { border-block: 1px solid var(--line); background: var(--bg-deep); }
+.strip { border-block: 1px solid var(--line); background: var(--bk); }
 .strip-in {
-    padding-block: clamp(2.6rem, 7vw, 4rem);
-    display: grid; gap: clamp(1.6rem, 4vw, 3rem);
+    padding-block: clamp(2.4rem, 7vw, 3.8rem);
+    display: grid; gap: clamp(1.5rem, 4vw, 2.8rem);
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 .strip h2 {
-    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
-    letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple-lit);
-    margin-bottom: 0.8rem;
+    font-size: 0.67rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--or); margin-bottom: 0.7rem;
 }
-.strip p { color: var(--ink-dim); font-size: 0.95rem; line-height: 1.7; }
-.strip p + p { margin-top: 0.7rem; }
+.strip p { color: var(--mut); font-weight: 300; font-size: 0.95rem; line-height: 1.75; }
 
 /* ── join ──────────────────────────────────────────────── */
-.join { padding-block: clamp(3rem, 8vw, 5rem); }
+.join { padding-block: clamp(2.8rem, 8vw, 4.4rem); }
 .join h2 {
-    font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 900;
-    letter-spacing: -0.035em; margin-bottom: 0.8rem; text-wrap: balance;
+    font-family: var(--disp); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.7rem, 5vw, 2.5rem); margin-bottom: 0.7rem;
 }
-.join p { color: var(--ink-dim); max-width: 48ch; margin-bottom: 1.8rem; }
+.join p { color: var(--mut); font-weight: 300; max-width: 50ch; margin-bottom: 1.6rem; }
 .cta {
-    display: inline-flex; align-items: center; gap: 0.6rem;
-    background: var(--purple); color: #0B0210;
-    font-weight: 800; font-size: 0.93rem; letter-spacing: 0.01em;
-    padding: 0.85rem 1.5rem; border-radius: 3px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    background: var(--or); color: var(--or-ink);
+    font-weight: 700; font-size: 0.92rem; letter-spacing: 0.02em;
+    padding: 0.85rem 1.5rem; border-radius: 2px; text-decoration: none;
     transition: filter 0.18s, transform 0.18s;
 }
-.cta:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.cta[aria-disabled="true"] {
-    background: var(--surface-2); color: var(--ink-faint);
-    border: 1px solid var(--line); cursor: default;
-}
-.cta[aria-disabled="true"]:hover { filter: none; transform: none; }
+.cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
 /* ── foot ──────────────────────────────────────────────── */
-.foot { border-top: 1px solid var(--line); background: var(--bg-deep); }
+.foot { border-top: 1px solid var(--line); background: var(--bk); }
 .foot-in {
-    padding-block: 2rem;
-    display: flex; flex-wrap: wrap; gap: 1rem 2rem;
-    align-items: center; justify-content: space-between;
-    font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-faint);
-    letter-spacing: 0.08em;
+    padding-block: 1.9rem; display: flex; flex-wrap: wrap;
+    gap: 0.8rem 2rem; align-items: center; justify-content: space-between;
+    font-size: 0.72rem; color: var(--faint); letter-spacing: 0.08em;
 }
-.foot-in a { color: var(--ink-dim); text-decoration: none; }
-.foot-in a:hover { color: var(--ink); }
 .foot nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.foot a { color: var(--mut); text-decoration: none; }
+.foot a:hover { color: var(--or); }
 </style>
 </head>
 <body>
@@ -274,10 +235,10 @@ a { color: inherit; }
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="mark" href="/PRL-HUB/">PR<b>L</b> <span>Esports</span></a>
+    <a class="mark" href="./">PR<b>L</b> <span>Esports</span></a>
     <nav>
-      <a href="#board">Championships</a>
-      <a href="#org">The org</a>
+      <a href="#board">Where to go</a>
+      <a href="#org">The organisation</a>
       <a href="#join">Race with us</a>
     </nav>
   </div>
@@ -285,35 +246,35 @@ a { color: inherit; }
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">Sim racing organisation</p>
-    <h1>Two championships.<br>One <em>paddock</em>.</h1>
-    <p>PRL Esports runs competitive racing across two very different games, with proper
-       stewarding, published standings and a season that actually finishes.</p>
+    <p class="eyebrow">PRL Esports</p>
+    <h1>Everything <em>PRL</em>,<br>in one place.</h1>
+    <p>PRL Esports is the organisation behind the Pinnacle Racing League. This is the
+       front door — pick where you are going.</p>
   </section>
 
   <section class="board wrap" id="board">
     <div class="board-head" role="presentation">
-      <span>#</span><span>Championship</span><span>Discipline</span><span>Status</span>
+      <span>#</span><span>Destination</span><span>Discipline</span><span>Status</span>
     </div>
 
-    <a class="entry" style="--stripe: var(--fge-red)" href="https://fp-league.github.io/FGE/">
+    <a class="entry" style="--stripe: var(--or)" href="https://fp-league.github.io/PRL/">
       <span class="pos">01</span>
       <span>
-        <span class="ent-name">Fortnite Global Endurance</span>
-        <span class="ent-sub">GT3 · GT4 · Truck — custom Creative circuits</span>
+        <span class="ent-name">Pinnacle Racing League</span>
+        <span class="ent-sub">Standings, calendar, results, teams, drivers and transfers</span>
       </span>
-      <span class="ent-class">Fortnite</span>
+      <span class="ent-class">F1 26</span>
       <span class="status live"><i></i>Racing</span>
     </a>
 
-    <a class="entry" style="--stripe: var(--purple)" href="https://fp-league.github.io/PRL-Esports/">
+    <a class="entry" style="--stripe: var(--or-lit)" href="https://fp-league.github.io/PRL-Esports/">
       <span class="pos">02</span>
       <span>
-        <span class="ent-name">PRL Championship</span>
-        <span class="ent-sub">Formula and GT — season one in build</span>
+        <span class="ent-name">PRL Esports</span>
+        <span class="ent-sub">The organisation — who we are and what we run</span>
       </span>
-      <span class="ent-class">Sim racing</span>
-      <span class="status soon"><i></i>Pre-season</span>
+      <span class="ent-class">Organisation</span>
+      <span class="status soon"><i></i>In build</span>
     </a>
   </section>
 
@@ -321,27 +282,27 @@ a { color: inherit; }
     <div class="wrap strip-in">
       <div>
         <h2>What we run</h2>
-        <p>Full seasons with a fixed calendar, a points championship and a classification
-           published after every round. Entries are tracked per driver and per team.</p>
+        <p>The Pinnacle Racing League on F1 26 — a full season with a fixed calendar,
+           a points championship, and a classification published after every round.</p>
       </div>
       <div>
         <h2>How it is officiated</h2>
-        <p>Results are reviewed before they are published. Incidents go to the stewards,
-           penalties are applied to the classification, and the standings update from there.</p>
+        <p>Results are reviewed before they go up. Incidents go to the stewards, penalties
+           are applied to the classification, and the standings follow from there.</p>
       </div>
       <div>
         <h2>Where it happens</h2>
-        <p>Every race is organised through Discord — entry lists, qualifying, race control
-           and the post-race classification all land in the server.</p>
+        <p>Races are organised through Discord — entry lists, qualifying, race control and
+           the post-race classification all land in the server.</p>
       </div>
     </div>
   </section>
 
   <section class="wrap join" id="join">
     <h2>Race with us</h2>
-    <p>Both championships take new drivers between rounds. Pick the one you want,
-       read the regulations on its site, and put your name down.</p>
-    <a class="cta" href="https://fp-league.github.io/FGE/">Enter Fortnite Global Endurance →</a>
+    <p>The league takes new drivers between rounds. Read the regulations, check the
+       calendar, and put your name down.</p>
+    <a class="cta" href="https://fp-league.github.io/PRL/">Go to the league →</a>
   </section>
 </main>
 
@@ -349,8 +310,8 @@ a { color: inherit; }
   <div class="wrap foot-in">
     <span>PRL ESPORTS</span>
     <nav>
-      <a href="https://fp-league.github.io/FGE/">FGE</a>
-      <a href="https://fp-league.github.io/PRL-Esports/">PRL Championship</a>
+      <a href="https://fp-league.github.io/PRL/">Pinnacle Racing League</a>
+      <a href="https://fp-league.github.io/PRL-Esports/">The organisation</a>
     </nav>
   </div>
 </footer>
